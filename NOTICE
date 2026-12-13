@@ -1,0 +1,71 @@
+FormalChemPDE
+Copyright 2026 FormalChem-PDE Contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+================================================================================
+Direct Dependencies
+================================================================================
+
+This project depends on Mathlib4:
+  https://github.com/leanprover-community/mathlib4
+  Copyright (c) Mathlib contributors
+  Licensed under the Apache License, Version 2.0.
+
+This project depends on TauCeti (v4.36.0, commit d91980bdc255e6e50506be147ad9bcb88eb9fcc0):
+  https://github.com/TauCetiProject/TauCeti
+  Copyright (c) TauCeti contributors
+  Licensed under the Apache License, Version 2.0.
+
+================================================================================
+Upstream Apache-2.0 Acknowledgments and Planned Selective Adaptations
+================================================================================
+
+The design, proof techniques, and planned selective adaptations in
+FormalChemPDE reference and acknowledge the following Apache-2.0 open-source
+Lean 4 projects (see THIRD_PARTY.md for exact pinned commits and file-level
+attribution as modules are implemented):
+
+1. TauCeti
+   https://github.com/TauCetiProject/TauCeti
+   Licensed under the Apache License, Version 2.0.
+   Referenced for unbounded operator / Kato-Rellich, periodic/Euclidean
+   Mihlin-Hormander multipliers, Rellich-Kondrachov compactness, and Fredholm
+   theory (evaluated for Milestone 2).
+
+2. PaperLib (google-deepmind/formal-papers)
+   https://github.com/google-deepmind/formal-papers
+   Copyright (c) Google LLC
+   Licensed under the Apache License, Version 2.0.
+   Selectively ported (zero-megatheorem modules only) from commit
+   73c76b4ba5589d4214cc55baeacc7d3984d29c86:
+   - FormalChemPDE/Periodic/Vendor/TorusGaussianWindow.lean
+     (from PaperLib/Analysis/Fourier/TorusGaussianWindow.lean)
+   - FormalChemPDE/Periodic/Vendor/VectorTorusTransference.lean
+     (from PaperLib/Analysis/Fourier/VectorTorusTransference.lean)
+
+3. EllipticRegularityLean
+   https://github.com/scottnarmstrong/EllipticRegularityLean
+   Licensed under the Apache License, Version 2.0.
+   Referenced for Calderon-Zygmund regularity and PDE foundation patterns.
+
+4. EscauriazaSereginSverak
+   https://github.com/scottnarmstrong/EscauriazaSereginSverak
+   Licensed under the Apache License, Version 2.0.
+   Referenced for Carleman / backward uniqueness and Gaussian heat-kernel
+   estimates.
+
+5. openai/math
+   https://github.com/openai/math
+   Licensed under the Apache License, Version 2.0.
+   Clean-room adapted in FormalChemPDE/Coulomb/Hardy3D.lean from commit
+   231fff3d84657fd4e36282e32c099d048bbe6b68
+   (lean/OAI/Analysis/CoulombRadii/FormDomain/RegularizedHardyField.lean and
+   lean/OAI/Analysis/CoulombRadii/FormDomain/HardyMollifier.lean, PRs #275 and #263).
+
+6. lieb-oxford-lean-archive
+   https://github.com/scatterer/lieb-oxford-lean-archive
+   Licensed under the Apache License, Version 2.0.
+   Referenced for ENNReal-valued singular pair Coulomb repulsion, spinor
+   wavefunction conventions, and marginal density formalization
+   (Palsson, arXiv:2612.12980).

@@ -1,0 +1,5 @@
+[[cache.service]]
+name = "tauceti-trusted"
+kind = "s3"
+artifactEndpoint = "https://trusted-cache.taucetiproject.org/artifacts"
+revisionEndpoint = "https://trusted-cache.taucetiproject.org/revisions"

@@ -1,0 +1,58 @@
+name: Lean CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        shell: bash
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib olean cache
+        run: lake exe cache get
+
+      - name: Fetch TauCeti R2 artifact cache mappings
+        env:
+          LAKE_CONFIG: scripts/lake-cache.toml
+        run: |
+          lake cache get --mappings-only \
+            --service=tauceti-trusted \
+            --package=TauCeti \
+            --repo=TauCetiProject/TauCeti
+
+      - name: Cache project build
+        uses: actions/cache@v4
+        with:
+          path: .lake/build
+          key: lake-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'scripts/lake-cache.toml') }}-${{ github.sha }}
+          restore-keys: |
+            lake-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'scripts/lake-cache.toml') }}-
+
+      - name: Build FormalChemPDE library and audit executable
+        env:
+          LAKE_CONFIG: scripts/lake-cache.toml
+          LAKE_ARTIFACT_CACHE: "true"
+          LEAN_NUM_THREADS: "4"
+        run: lake build FormalChemPDE audit
+
+      - name: Run dual-gate axiom, contract, and source audit
+        env:
+          LAKE_CONFIG: scripts/lake-cache.toml
+          LAKE_ARTIFACT_CACHE: "true"
+          LEAN_NUM_THREADS: "4"
+        run: lake exe audit

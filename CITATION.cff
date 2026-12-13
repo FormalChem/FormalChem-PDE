@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use FormalChem-PDE in your research, please cite it as below."
+title: "FormalChem-PDE: Machine-Checked Continuous 3D Many-Body Coulomb PDEs and Density Functional Theory in Lean 4"
+type: software
+authors:
+  - family-names: "Hu"
+    given-names: "Keqin"
+    affiliation: "Oasis Era"
+    email: "hkq@lvzhou.tech"
+    alias: "hukq16"
+  - name: "FormalChem-PDE Contributors"
+repository-code: "https://github.com/FormalChem/FormalChem-PDE"
+url: "https://github.com/FormalChem/FormalChem-PDE"
+license: "Apache-2.0"
+version: "0.1.0-m4"
+date-released: "2026-12-13"
+keywords:
+  - "Lean 4"
+  - "formal verification"
+  - "quantum mechanics"
+  - "many-body Coulomb Hamiltonian"
+  - "density functional theory"
+  - "Hohenberg-Kohn theorem"
+  - "v-representability"
+  - "unique continuation"
+  - "Feynman-Kac"
